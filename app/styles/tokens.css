@@ -1,0 +1,76 @@
+/* Plant Identifier: color tokens
+   Concept: botanical green. Forest-toned brand greens with high-contrast lichen/forest surfaces,
+   paired with distinct severity hues (red / amber / blue / slate).
+   Every text pair is >= 4.5:1 and every UI edge >= 3:1 (checked with WCAG contrast math, light and dark).
+   Severity is NEVER conveyed by color alone: always pair with icon + label + edge style. */
+
+:root {
+  color-scheme: light dark;
+  --color-bg: #F3F6EF;
+  --color-surface: #FFFFFF;
+  --color-surface-sunken: #E8EEE2;
+  --color-border: #D3DCCB;
+  --color-border-strong: #75866D;
+  --color-text: #14201A;
+  --color-text-muted: #46544B;
+  --color-brand: #1F6B45;
+  --color-brand-hover: #17583A;
+  --color-on-brand: #FFFFFF;
+  --color-brand-subtle: #DDEFE0;
+  --color-brand-text: #155032;
+  --color-focus: #1B64D6;
+  --sev-toxic-solid: #B3261E;   --sev-toxic-on: #FFFFFF;   --sev-toxic-tint: #FDECEA;   --sev-toxic-text: #8C1D18;   --sev-toxic-edge: #B3261E;
+  --sev-caution-solid: #F2B01E; --sev-caution-on: #2E1F00; --sev-caution-tint: #FFF4D6; --sev-caution-text: #6B4A00; --sev-caution-edge: #996300;
+  --sev-low-solid: #1F5FA8;     --sev-low-on: #FFFFFF;     --sev-low-tint: #E4EEF9;     --sev-low-text: #123F73;     --sev-low-edge: #1F5FA8;
+  --sev-unknown-solid: #4F5A55; --sev-unknown-on: #FFFFFF; --sev-unknown-tint: #ECEFEA; --sev-unknown-text: #2F3A34; --sev-unknown-edge: #4F5A55;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { /* dark values: keep in sync with the block below */
+    --color-bg: #0B130E;
+    --color-surface: #121C16;
+    --color-surface-sunken: #0E1711;
+    --color-border: #26352B;
+    --color-border-strong: #7D917F;
+    --color-text: #EEF3EC;
+    --color-text-muted: #A8B8AB;
+    --color-brand: #6FCB93;
+    --color-brand-hover: #94DDB0;
+    --color-on-brand: #07140C;
+    --color-brand-subtle: #12301F;
+    --color-brand-text: #6FCB93;
+    --color-focus: #6FB1F5;
+    --sev-toxic-solid: #F2706A;   --sev-toxic-on: #2A0705;   --sev-toxic-tint: #3A1412;   --sev-toxic-text: #FFB4AE;   --sev-toxic-edge: #F2706A;
+    --sev-caution-solid: #F2B01E; --sev-caution-on: #2E1F00; --sev-caution-tint: #3A2C08; --sev-caution-text: #FFD87A; --sev-caution-edge: #F2B01E;
+    --sev-low-solid: #6FB1F5;     --sev-low-on: #07203D;     --sev-low-tint: #12283F;     --sev-low-text: #B5D6FA;     --sev-low-edge: #6FB1F5;
+    --sev-unknown-solid: #9AA89F; --sev-unknown-on: #0B130E; --sev-unknown-tint: #1A241E; --sev-unknown-text: #D3DDD5; --sev-unknown-edge: #9AA89F;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #0B130E;
+  --color-surface: #121C16;
+  --color-surface-sunken: #0E1711;
+  --color-border: #26352B;
+  --color-border-strong: #7D917F;
+  --color-text: #EEF3EC;
+  --color-text-muted: #A8B8AB;
+  --color-brand: #6FCB93;
+  --color-brand-hover: #94DDB0;
+  --color-on-brand: #07140C;
+  --color-brand-subtle: #12301F;
+  --color-brand-text: #6FCB93;
+  --color-focus: #6FB1F5;
+  --sev-toxic-solid: #F2706A;   --sev-toxic-on: #2A0705;   --sev-toxic-tint: #3A1412;   --sev-toxic-text: #FFB4AE;   --sev-toxic-edge: #F2706A;
+  --sev-caution-solid: #F2B01E; --sev-caution-on: #2E1F00; --sev-caution-tint: #3A2C08; --sev-caution-text: #FFD87A; --sev-caution-edge: #F2B01E;
+  --sev-low-solid: #6FB1F5;     --sev-low-on: #07203D;     --sev-low-tint: #12283F;     --sev-low-text: #B5D6FA;     --sev-low-edge: #6FB1F5;
+  --sev-unknown-solid: #9AA89F; --sev-unknown-on: #0B130E; --sev-unknown-tint: #1A241E; --sev-unknown-text: #D3DDD5; --sev-unknown-edge: #9AA89F;
+}
+
+/* Edge styles carry meaning too (used with the severity banner): */
+.sev-toxic   { border: 3px solid var(--sev-toxic-edge); }
+.sev-caution { border: 3px double var(--sev-caution-edge); }
+.sev-low     { border: 2px solid var(--sev-low-edge); }
+.sev-unknown { border: 2px dashed var(--sev-unknown-edge); }
+
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }

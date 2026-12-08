@@ -1,0 +1,394 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-sunken: var(--color-surface-sunken);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-brand: var(--color-brand);
+  --color-brand-hover: var(--color-brand-hover);
+  --color-on-brand: var(--color-on-brand);
+  --color-brand-subtle: var(--color-brand-subtle);
+  --color-brand-text: var(--color-brand-text);
+  --color-focus: var(--color-focus);
+}
+
+html {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  overflow-x: clip;
+}
+
+/* Marketing hero placeholder gradient + forest/lichen botanical atmosphere (tokens only) */
+.hero-backdrop {
+  background:
+    radial-gradient(
+      ellipse 70% 50% at 22% 10%,
+      color-mix(in srgb, var(--color-brand) 34%, var(--color-bg)) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 65% 55% at 78% 28%,
+      color-mix(in srgb, var(--color-brand-hover) 28%, var(--color-bg)) 0%,
+      transparent 68%
+    ),
+    radial-gradient(
+      ellipse 80% 60% at 35% 85%,
+      color-mix(in srgb, var(--color-brand) 26%, var(--color-bg)) 0%,
+      transparent 70%
+    ),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--color-brand-subtle) 85%, var(--color-bg)) 0%,
+      var(--color-bg) 52%,
+      color-mix(in srgb, var(--color-brand) 16%, var(--color-bg)) 100%
+    );
+}
+
+.hero-orb-primary {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-brand) 74%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand-subtle) 82%, transparent) 44%,
+    transparent 72%
+  );
+}
+
+.hero-orb-secondary {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-brand-hover) 58%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand) 32%, transparent) 46%,
+    transparent 74%
+  );
+}
+
+.hero-orb-accent {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-brand) 72%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand-subtle) 58%, transparent) 46%,
+    transparent 72%
+  );
+}
+
+.hero-specimen-stroke {
+  stroke: var(--color-brand-text);
+}
+
+.hero-specimen-fill {
+  fill: color-mix(in srgb, var(--color-brand) 28%, var(--color-surface));
+}
+
+.hero-specimen-frond {
+  fill: color-mix(in srgb, var(--color-brand) 34%, var(--color-surface));
+  stroke: color-mix(in srgb, var(--color-brand-text) 62%, transparent);
+}
+
+.hero-specimen-frond-back {
+  fill: color-mix(in srgb, var(--color-brand-subtle) 68%, var(--color-surface));
+  stroke: color-mix(in srgb, var(--color-brand-text) 34%, transparent);
+}
+
+.hero-specimen-vein {
+  stroke: color-mix(in srgb, var(--color-brand-text) 55%, transparent);
+}
+
+.hero-specimen-vein-back {
+  stroke: color-mix(in srgb, var(--color-brand-text) 30%, transparent);
+}
+
+/* Protected center safe-zone lane (driven by HERO_SAFE_ZONE CSS vars) */
+.hero-safe-zone {
+  width: var(--hero-safe-mobile, 70%);
+}
+
+@media (min-width: 640px) {
+  .hero-safe-zone {
+    width: var(--hero-safe-desktop, 40%);
+  }
+}
+
+/* Primary CTA button (opaque brand fill, never glass) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-brand-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+/* Secondary CTA button (glass pill, pressable) */
+.btn-secondary-glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.75rem 1.375rem;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary {
+    transition: none;
+  }
+  .btn-primary:active {
+    transform: none;
+  }
+}
+
+/* Section 2: How it works backdrop, blobs & connecting line (tokens only) */
+.how-section-backdrop {
+  background: linear-gradient(
+    180deg,
+    var(--color-bg) 0%,
+    color-mix(in srgb, var(--color-brand-subtle) 55%, var(--color-bg)) 50%,
+    var(--color-bg) 100%
+  );
+}
+
+.how-blob-primary {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-brand) 48%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand-subtle) 65%, transparent) 48%,
+    transparent 74%
+  );
+}
+
+.how-blob-secondary {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-brand-hover) 40%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand) 20%, transparent) 46%,
+    transparent 74%
+  );
+}
+
+.how-connector-track {
+  background-color: var(--color-border);
+}
+
+.how-connector-fill {
+  background-color: var(--color-brand);
+}
+
+/* Section 3: Safety first backdrop and blobs behind explanation cards (tokens only) */
+.safety-section-backdrop {
+  background: linear-gradient(
+    180deg,
+    var(--color-bg) 0%,
+    var(--color-surface-sunken) 52%,
+    var(--color-bg) 100%
+  );
+}
+
+.safety-blob-primary {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-brand) 48%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand-subtle) 65%, transparent) 48%,
+    transparent 74%
+  );
+}
+
+.safety-blob-secondary {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-brand-hover) 40%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand) 22%, transparent) 46%,
+    transparent 74%
+  );
+}
+
+/* Section 4: Sample result backdrop, blobs & disclosure control (tokens only) */
+.sample-section-backdrop {
+  background: linear-gradient(
+    180deg,
+    var(--color-bg) 0%,
+    color-mix(in srgb, var(--color-surface-sunken) 70%, var(--color-bg)) 50%,
+    var(--color-bg) 100%
+  );
+}
+
+.sample-blob-primary {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-brand) 50%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand-subtle) 68%, transparent) 46%,
+    transparent 74%
+  );
+}
+
+.sample-blob-secondary {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-brand-hover) 42%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand) 24%, transparent) 48%,
+    transparent 74%
+  );
+}
+
+.sample-sources-summary::-webkit-details-marker {
+  display: none;
+}
+
+.sample-sources-details[open] .sample-sources-chevron {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sample-sources-chevron {
+    transition: none;
+  }
+}
+
+/* Section 5: Honest by design backdrop & blobs behind .glass-thick cards (tokens only) */
+.honest-section-backdrop {
+  background: linear-gradient(
+    180deg,
+    var(--color-bg) 0%,
+    color-mix(in srgb, var(--color-brand-subtle) 42%, var(--color-bg)) 50%,
+    var(--color-bg) 100%
+  );
+}
+
+.honest-blob-primary {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-brand) 46%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand-subtle) 65%, transparent) 48%,
+    transparent 74%
+  );
+}
+
+.honest-blob-secondary {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-brand-hover) 38%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand) 22%, transparent) 46%,
+    transparent 74%
+  );
+}
+
+/* Section 6: Global backdrop & blobs behind .glass-thick cards (tokens only) */
+.global-section-backdrop {
+  background: linear-gradient(
+    180deg,
+    var(--color-bg) 0%,
+    color-mix(in srgb, var(--color-surface-sunken) 72%, var(--color-bg)) 50%,
+    var(--color-bg) 100%
+  );
+}
+
+.global-blob-primary {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-brand) 48%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand-subtle) 65%, transparent) 48%,
+    transparent 74%
+  );
+}
+
+.global-blob-secondary {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-brand-hover) 40%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand) 22%, transparent) 46%,
+    transparent 74%
+  );
+}
+
+/* Section 7: Final CTA backdrop, blobs & opaque secondary button (tokens only) */
+.cta-section-backdrop {
+  background: linear-gradient(
+    180deg,
+    var(--color-bg) 0%,
+    color-mix(in srgb, var(--color-brand-subtle) 50%, var(--color-bg)) 54%,
+    var(--color-bg) 100%
+  );
+}
+
+.cta-blob-primary {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-brand) 52%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand-subtle) 68%, transparent) 48%,
+    transparent 74%
+  );
+}
+
+.cta-blob-secondary {
+  background: radial-gradient(
+    circle at 50% 50%,
+    color-mix(in srgb, var(--color-brand-hover) 44%, transparent) 0%,
+    color-mix(in srgb, var(--color-brand) 24%, transparent) 48%,
+    transparent 74%
+  );
+}
+
+.btn-secondary-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.75rem 1.375rem;
+  border-radius: 999px;
+  border: 2px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.18s ease;
+}
+
+.btn-secondary-solid:hover {
+  background-color: var(--color-brand-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-secondary-solid {
+    transition: none;
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+build/
+.env*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+screenshots/
+test-output/
+test-results/
+next-env.d.ts
+*.tsbuildinfo

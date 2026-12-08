@@ -1,0 +1,106 @@
+/* Plant Identifier: glass layer (iOS-style frosted material). Import AFTER tokens.css.
+   RULES
+   1. Severity banners, the emergency block and the disclaimer are NEVER glass. They stay opaque.
+   2. Pick the tier by what it holds: thin = icons/decoration only, clear = icons or short bold labels
+      over rich refraction (verified via measured backdrop contrast), regular = primary + brand text,
+      thick = anything incl. muted text. Regular and thick opacities are checked against worst-case
+      backdrops (pure black behind light glass, pure white behind dark glass).
+   3. Max ~3 blurred layers on screen at once (mobile GPUs). Never nest glass in glass. */
+
+:root {
+  --glass-blur: 24px;
+  --glass-clear-blur: 28px;
+  --glass-saturate: 180%;
+  --glass-clear-brightness: 1.05;
+  --glass-radius: 22px;
+  --glass-clear-bg: rgb(255 255 255 / 0.42);
+  --glass-thin-bg:  rgb(255 255 255 / 0.55);
+  --glass-bg:       rgb(255 255 255 / 0.72);
+  --glass-thick-bg: rgb(255 255 255 / 0.86);
+  --glass-rim:        rgb(255 255 255 / 0.78); /* brighter 1px inset top highlight */
+  --glass-inner-glow: rgb(255 255 255 / 0.36); /* visible 1px inner rim */
+  --glass-hairline:   rgb(20 32 26 / 0.16);    /* 1px outer hairline at low alpha */
+  --glass-specular:   rgb(255 255 255 / 0.56); /* diagonal sheen from top-left */
+  --glass-shadow:     0 22px 54px rgb(20 32 26 / 0.16), 0 4px 12px rgb(20 32 26 / 0.08);
+}
+@media (max-width: 639px) {
+  :root {
+    --glass-blur: 14px;
+    --glass-clear-blur: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --glass-clear-bg:   rgb(18 28 22 / 0.44);
+    --glass-thin-bg:    rgb(18 28 22 / 0.55);
+    --glass-bg:         rgb(18 28 22 / 0.80);
+    --glass-thick-bg:   rgb(18 28 22 / 0.88);
+    --glass-rim:        rgb(255 255 255 / 0.36);
+    --glass-inner-glow: rgb(255 255 255 / 0.26);
+    --glass-hairline:   rgb(255 255 255 / 0.22);
+    --glass-specular:   rgb(255 255 255 / 0.22);
+    --glass-shadow:     0 24px 60px rgb(0 0 0 / 0.48), 0 4px 14px rgb(0 0 0 / 0.30);
+  }
+}
+:root[data-theme="dark"] {
+  --glass-clear-bg:   rgb(18 28 22 / 0.44);
+  --glass-thin-bg:    rgb(18 28 22 / 0.55);
+  --glass-bg:         rgb(18 28 22 / 0.80);
+  --glass-thick-bg:   rgb(18 28 22 / 0.88);
+  --glass-rim:        rgb(255 255 255 / 0.36);
+  --glass-inner-glow: rgb(255 255 255 / 0.26);
+  --glass-hairline:   rgb(255 255 255 / 0.22);
+  --glass-specular:   rgb(255 255 255 / 0.22);
+  --glass-shadow:     0 24px 60px rgb(0 0 0 / 0.48), 0 4px 14px rgb(0 0 0 / 0.30);
+}
+
+.glass, .glass-thin, .glass-thick, .glass-clear {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--glass-radius);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-hairline);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-rim), inset 0 0 0 1px var(--glass-inner-glow);
+  color: var(--color-text);
+}
+.glass-clear {
+  background: var(--glass-clear-bg);
+  -webkit-backdrop-filter: blur(var(--glass-clear-blur)) saturate(var(--glass-saturate)) brightness(var(--glass-clear-brightness));
+  backdrop-filter: blur(var(--glass-clear-blur)) saturate(var(--glass-saturate)) brightness(var(--glass-clear-brightness));
+}
+.glass-thin  { background: var(--glass-thin-bg); }
+.glass-thick { background: var(--glass-thick-bg); }
+
+/* Specular sheen: soft light falling from the top-left, like iOS material */
+.glass::before, .glass-thin::before, .glass-thick::before, .glass-clear::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(135deg, var(--glass-specular) 0%, transparent 44%);
+}
+
+/* Pressable glass (buttons, chips): responds to the person's action only */
+.glass-press { transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s; cursor: pointer; }
+.glass-press:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) { .glass-press { transition: none; } .glass-press:active { transform: none; } }
+
+/* Fallbacks: no blur support, reduced transparency, or increased contrast => solid surfaces */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .glass-thin, .glass-thick, .glass-clear { background: var(--color-surface); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass-thin, .glass-thick, .glass-clear {
+    background: var(--color-surface);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+  .glass::before, .glass-thin::before, .glass-thick::before, .glass-clear::before { display: none; }
+}
+@media (prefers-contrast: more) {
+  .glass, .glass-thin, .glass-thick, .glass-clear {
+    background: var(--color-surface);
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    border: 2px solid var(--color-border-strong);
+  }
+}
